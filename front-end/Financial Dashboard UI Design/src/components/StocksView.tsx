@@ -43,7 +43,7 @@ export function StocksView({ onStockClick, runNumber, lastUpdate }: StocksViewPr
   const [searchTerm, setSearchTerm] = useState('');
   const [sectorFilter, setSectorFilter] = useState('all');
   const [sentimentFilter, setSentimentFilter] = useState('all');
-  const [sortBy, setSortBy] = useState<'sentiment' | 'change' | 'volume' | 'marketCap'>('sentiment');
+  const [sortBy, setSortBy] = useState<'sentiment' | 'change' | 'volume' | 'marketCap' | 'confidence'>('confidence');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
   // Fetch stocks from API (limit 50 to match backend default and prevent UI overload)
@@ -108,6 +108,9 @@ export function StocksView({ onStockClick, runNumber, lastUpdate }: StocksViewPr
             break;
           case 'marketCap':
             primarySort = (a.marketCap - b.marketCap) * modifier;
+            break;
+          case 'confidence':
+            primarySort = (a.confidence - b.confidence) * modifier;
             break;
           default:
             primarySort = 0;
@@ -356,7 +359,17 @@ export function StocksView({ onStockClick, runNumber, lastUpdate }: StocksViewPr
                           <ArrowUpDown className="ml-1 h-3 w-3" />
                         </Button>
                       </TableHead>
-                      <TableHead className="text-right">Confidence</TableHead>
+                      <TableHead className="text-right">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => toggleSort('confidence')}
+                          className="h-8 px-2"
+                        >
+                          Confidence
+                          <ArrowUpDown className="ml-1 h-3 w-3" />
+                        </Button>
+                      </TableHead>
                       <TableHead className="text-right">
                         <Button
                           variant="ghost"
